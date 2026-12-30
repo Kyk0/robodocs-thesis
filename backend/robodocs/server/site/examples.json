@@ -1,0 +1,215 @@
+{
+ "source": "hand-picked from bench_dev",
+ "groups": [
+  {
+   "tool": "Booster",
+   "examples": [
+    {
+     "id": "D5-0005",
+     "question": "How do I set up a subscriber to receive odometer state updates in the low-level example?",
+     "stack": "Booster"
+    }
+   ]
+  },
+  {
+   "tool": "Cyclone DDS",
+   "examples": [
+    {
+     "id": "B2C-0125",
+     "question": "What is the default value of the Cyclone DDS configuration option `//CycloneDDS/Domain/TCP/ReadTimeout`?",
+     "stack": "Cyclone DDS"
+    }
+   ]
+  },
+  {
+   "tool": "Fast DDS",
+   "examples": [
+    {
+     "id": "B2F-0044",
+     "question": "What is the default value of the Fast DDS XML element `<calculate_crc>` in the section \"Transport descriptors\" of the \"Transport descriptors\" page of the XML configuration reference?",
+     "stack": "Fast DDS 3.6.2"
+    }
+   ]
+  },
+  {
+   "tool": "Gazebo Fortress",
+   "examples": [
+    {
+     "id": "B2R-0293",
+     "question": "Which key or key combination does the Gazebo Fortress keyboard shortcuts page list for the action \"Pause / unpause\"?",
+     "stack": "ROS 2 Humble"
+    }
+   ]
+  },
+  {
+   "tool": "Gazebo Harmonic",
+   "examples": [
+    {
+     "id": "B2R-0278",
+     "question": "Which key or key combination does the Gazebo Harmonic keyboard shortcuts page list for the action \"Pause / unpause\"?",
+     "stack": "ROS 2 Jazzy"
+    }
+   ]
+  },
+  {
+   "tool": "Gymnasium",
+   "examples": [
+    {
+     "id": "D5-0143",
+     "question": "How can I flatten a Gymnasium space so I can pass its data directly to a neural network?",
+     "stack": "Gymnasium 1.4.0"
+    }
+   ]
+  },
+  {
+   "tool": "Isaac Lab",
+   "examples": [
+    {
+     "id": "A1-0019",
+     "question": "How do I use an existing Isaac Sim extension I wrote inside an Isaac Lab environment config?",
+     "stack": "Isaac Lab 2.3.2"
+    }
+   ]
+  },
+  {
+   "tool": "LeRobot",
+   "examples": [
+    {
+     "id": "D5-0194",
+     "question": "How can I verify that my environment's observation keys, shapes, and task definitions are correct before publishing it to the Hub?",
+     "stack": "LeRobot"
+    }
+   ]
+  },
+  {
+   "tool": "MoveIt 2",
+   "examples": [
+    {
+     "id": "D4-0263",
+     "question": "How can I visualize contact points between robot arms and external objects in RViz?",
+     "stack": "ROS 2 Humble"
+    }
+   ]
+  },
+  {
+   "tool": "MuJoCo",
+   "examples": [
+    {
+     "id": "D4-0316",
+     "question": "How can I reset the simulation to the initial pose and zero out the controls?",
+     "stack": "MuJoCo 3.3.7"
+    }
+   ]
+  },
+  {
+   "tool": "Nav2",
+   "examples": [
+    {
+     "id": "B2N-0643",
+     "question": "What is the default value of the Nav2 `<name>.smoother.refinement_num` parameter described on the \"Smac 2D Planner\" configuration page?",
+     "stack": "ROS 2 Jazzy"
+    }
+   ]
+  },
+  {
+   "tool": "ROS 2",
+   "examples": [
+    {
+     "id": "A1-0086",
+     "question": "What happens internally when a ROS 2 parameter is given on the command line, and how does that interact with declare_parameter() in a node?",
+     "stack": "ROS 2 Jazzy"
+    }
+   ]
+  },
+  {
+   "tool": "RSL-RL",
+   "examples": [
+    {
+     "id": "B2R-0120",
+     "question": "What is the default value of the RSL-RL `use_mixed_precision` configuration key in the \"Algorithm Configuration > SAC\" table of the RSL-RL configuration guide?",
+     "stack": "RSL-RL"
+    }
+   ]
+  },
+  {
+   "tool": "Stable-Baselines3",
+   "examples": [
+    {
+     "id": "D5-0319",
+     "question": "How can I persist the replay buffer alongside my trained SAC model so that I can continue training later without re-collecting data?",
+     "stack": "Stable-Baselines3 2.9.2"
+    }
+   ]
+  },
+  {
+   "tool": "Unitree RL GYM",
+   "examples": [
+    {
+     "id": "D5-0377",
+     "question": "Where are the exported policy files saved after running the Play command?",
+     "stack": "Unitree RL GYM"
+    }
+   ]
+  },
+  {
+   "tool": "Unitree SDK",
+   "examples": [
+    {
+     "id": "B2R-0303",
+     "question": "In the README `README.md` of unitree_ros2, which \"ROS2 distro\" does the table list for \"systems\" = \"Ubuntu 20.04\"?",
+     "stack": "Unitree SDK"
+    }
+   ]
+  },
+  {
+   "tool": "colcon",
+   "examples": [
+    {
+     "id": "B2C-0003",
+     "question": "What is the default value of the colcon `--log-base` argument described on the \"Global arguments\" reference page?",
+     "stack": "colcon"
+    }
+   ]
+  },
+  {
+   "tool": "rclcpp",
+   "examples": [
+    {
+     "id": "D4-0472",
+     "question": "How can I check if a specific parameter exists in a ROS 2 node before trying to retrieve it?",
+     "stack": "ROS 2 Jazzy"
+    }
+   ]
+  },
+  {
+   "tool": "rclpy",
+   "examples": [
+    {
+     "id": "D4-0536",
+     "question": "How can I find out what topics are currently available on my robot?",
+     "stack": "ROS 2 Jazzy"
+    }
+   ]
+  },
+  {
+   "tool": "ros2_control",
+   "examples": [
+    {
+     "id": "B2R-0263",
+     "question": "What is the default value of the ros2_control `is_async` parameter described on the \"Running Controllers Asynchronously\" page?",
+     "stack": "ROS 2 Jazzy"
+    }
+   ]
+  },
+  {
+   "tool": "skrl",
+   "examples": [
+    {
+     "id": "B2R-0238",
+     "question": "What is the default value of `--num_envs` in the section \"Gymnasium / Gym > Gymnasium / Gym environments\" of the skrl \"Examples\" page?",
+     "stack": "skrl 2.1.2"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+# The versions that a user can choose; every choice is a label in catalogue.yaml.
+
+ros:
+  - ROS 2 Jazzy
+  - ROS 2 Humble
+isaac: Isaac Lab 2.3.2
+# Other tools, each a choice of its own.
+extra:
+  - ROS 2 Lyrical
+  - MuJoCo 3.3.7
+  - skrl 2.1.2
+  - Stable-Baselines3 2.9.2
+  - Gymnasium 1.4.0
+  - colcon
+  - Cyclone DDS
+  - Fast DDS 3.6.2
+  - Unitree RL GYM
+  - Unitree SDK
+  - Booster
+  - RSL-RL
+  - LeRobot
+  - PX4 v1.18
+  - Autoware 2.0.0
+  - Webots R2027a
+  - Drake 1.60.0
+  - OMPL 2.0.3
+  - ManiSkill 3.0.1
+  - robosuite 1.5.2
+  - Open3D 0.20.0
+  - PythonRobotics
+  - Pinocchio 4.1.0
+  - Genesis 1.6.0
+# Accepted in a request, but not offered on the page.
+other_labels:
+  - Isaac Sim
+  - REP 2000
+  - MuJoCo Playground 1.1.1
+# Older labels and the label that is used instead.
+aliases:
+  Isaac Lab 2.3: Isaac Lab 2.3.2

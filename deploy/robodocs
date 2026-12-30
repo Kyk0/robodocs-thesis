@@ -1,0 +1,279 @@
+#!/usr/bin/env bash
+# Starts, stops and checks the app and the services it needs.
+
+set -euo pipefail
+cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.."
+
+usage() {
+  cat <<'TEXT'
+Usage: deploy/robodocs COMMAND [TARGET]
+
+  start   [TARGET]   start a service
+  stop    [TARGET]   stop a service
+  restart [TARGET]   stop it and start it again
+  status             show what runs, and the /health reply of the app
+  check              send one request to each model server
+  logs    [NAME]     follow a log
+
+TARGET is app (default), qdrant, embed, rerank, llm, guard, models or all.
+models = embed + rerank + guard + llm; all = qdrant + models + app.
+
+The app starts only from a clean commit that passed "make check".
+ROBODOCS_SKIP_CHECK_GATE=1 skips this rule.
+Every service writes logs/NAME.pid and logs/NAME.log.
+TEXT
+}
+
+if [ -f .env ]; then
+  set -a
+  . ./.env
+  set +a
+fi
+[ -n "${HF_HOME:-}" ] || unset HF_HOME
+[ -n "${HF_HUB_OFFLINE:-}" ] || unset HF_HUB_OFFLINE
+mkdir -p logs
+
+PYTHON=backend/.venv/bin/python
+APP_PORT=${RAG_PORT:-8090}
+QDRANT_PORT=${QDRANT_PORT:-6333}
+LLM_PORT=8000
+EMBED_PORT=8001
+RERANK_PORT=8002
+GUARD_PORT=8003
+
+VLLM=${VLLM:-vllm}
+export VLLM_NO_USAGE_STATS=1
+case "$VLLM" in
+  */*) PATH="$(dirname "$VLLM"):$PATH" ;;
+esac
+
+pidfile() { echo "logs/$1.pid"; }
+pid_of() { cat "$(pidfile "$1")"; }
+is_running() { [ -f "$(pidfile "$1")" ] && kill -0 "$(pid_of "$1")" 2>/dev/null; }
+http_ok() { curl -sf -m 5 -o /dev/null "$1"; }
+
+refuse() {
+  echo "refused: $1" >&2
+  exit 1
+}
+
+need_program() {
+  command -v "$2" >/dev/null || refuse "program '$2' not found: set $1 in .env to its full path"
+}
+
+health_url() {
+  case $1 in
+    app) echo "http://127.0.0.1:$APP_PORT/health" ;;
+    qdrant) echo "http://127.0.0.1:$QDRANT_PORT/healthz" ;;
+    llm) echo "http://127.0.0.1:$LLM_PORT/health" ;;
+    embed) echo "http://127.0.0.1:$EMBED_PORT/health" ;;
+    rerank) echo "http://127.0.0.1:$RERANK_PORT/health" ;;
+    guard) echo "http://127.0.0.1:$GUARD_PORT/health" ;;
+  esac
+}
+
+launch() {
+  local name=$1
+  shift
+  if is_running "$name"; then
+    echo "$name: already running (PID $(pid_of "$name"))"
+    return
+  fi
+  setsid nohup "$@" > "logs/$name.log" 2>&1 < /dev/null &
+  echo $! > "$(pidfile "$name")"
+  echo "$name: started (PID $!, log logs/$name.log)"
+}
+
+wait_ready() {
+  local name=$1 seconds=$2 url
+  url=$(health_url "$name")
+  for _ in $(seq 1 "$seconds"); do
+    if http_ok "$url"; then
+      echo "$name: ready"
+      return 0
+    fi
+    sleep 1
+  done
+  echo "$name: no answer from $url after $seconds s (see logs/$name.log)"
+  return 1
+}
+
+start_app() {
+  export PYTHONPATH="$PWD/backend${PYTHONPATH:+:$PYTHONPATH}"
+  launch app "$PYTHON" -m robodocs
+}
+
+start_qdrant() {
+  local program=${QDRANT_BIN:-qdrant}
+  need_program QDRANT_BIN "$program"
+  [ -n "${QDRANT_STORAGE:-}" ] || refuse "QDRANT_STORAGE is not set in .env: the folder of the vector database"
+  export QDRANT__SERVICE__HOST=127.0.0.1
+  export QDRANT__SERVICE__HTTP_PORT=$QDRANT_PORT
+  export QDRANT__SERVICE__GRPC_PORT=$((QDRANT_PORT + 1))
+  export QDRANT__STORAGE__STORAGE_PATH=$QDRANT_STORAGE
+  export QDRANT__TELEMETRY_DISABLED=true
+  launch qdrant "$program"
+}
+
+serve_model() {
+  local name=$1 served_name=$2 port=$3 model=$4 revision=$5
+  shift 5
+  need_program VLLM "$VLLM"
+  launch "$name" "$VLLM" serve "$model" --revision "$revision" \
+    --served-model-name "$served_name" --host 127.0.0.1 --port "$port" "$@"
+}
+
+start_llm() {
+  if [ -n "${RAG_LLM_API_KEY:-}" ]; then export VLLM_API_KEY="$RAG_LLM_API_KEY"; fi
+  serve_model llm qwen "$LLM_PORT" \
+    "${LLM_MODEL:-Qwen/Qwen3.5-9B}" "${LLM_REVISION:-c202236235762e1c871ad0ccb60c8ee5ba337b9a}" \
+    --gpu-memory-utilization "${LLM_GPU_SHARE:-0.72}" --max-model-len 32768 --max-num-seqs 16 \
+    --language-model-only --reasoning-parser qwen3
+}
+
+start_embed() {
+  serve_model embed qwen-embed "$EMBED_PORT" \
+    Qwen/Qwen3-Embedding-0.6B 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3 \
+    --runner pooling --dtype bfloat16 --max-model-len 8192 --gpu-memory-utilization 0.06
+}
+
+start_rerank() {
+  local overrides='{"architectures":["Qwen3ForSequenceClassification"],"classifier_from_token":["no","yes"],"is_original_qwen3_reranker":true}'
+  serve_model rerank qwen-rerank "$RERANK_PORT" \
+    Qwen/Qwen3-Reranker-0.6B e61197ed45024b0ed8a2d74b80b4d909f1255473 \
+    --runner pooling --hf-overrides "$overrides" \
+    --dtype bfloat16 --max-model-len 2048 --gpu-memory-utilization 0.06
+}
+
+start_guard() {
+  serve_model guard qwen-guard "$GUARD_PORT" \
+    Qwen/Qwen3Guard-Gen-0.6B fada3b2f655b89601929198343c94cd2f64d93cc \
+    --dtype bfloat16 --max-model-len 8192 --gpu-memory-utilization 0.07
+}
+
+stop_one() {
+  local name=$1 seconds=30 pid
+  if [ "$name" = app ]; then seconds=15; fi
+  if ! is_running "$name"; then
+    rm -f "$(pidfile "$name")"
+    echo "$name: not running"
+    return
+  fi
+  pid=$(pid_of "$name")
+  # The whole group, because the workers of vLLM hold GPU memory.
+  kill -- -"$pid" 2>/dev/null || kill "$pid"
+  for _ in $(seq 1 $((seconds * 2))); do
+    kill -0 "$pid" 2>/dev/null || break
+    sleep 0.5
+  done
+  if kill -0 "$pid" 2>/dev/null; then
+    echo "$name: still running after $seconds s (PID $pid)"
+    return 1
+  fi
+  rm -f "$(pidfile "$name")"
+  echo "$name: stopped"
+}
+
+targets() {
+  local target=${1:-app}
+  case $target in
+    app|qdrant|embed|rerank|llm|guard) echo "$target" ;;
+    models) echo "embed rerank guard llm" ;;
+    all) echo "qdrant embed rerank guard llm app" ;;
+    *) echo "unknown target: $target" >&2; exit 2 ;;
+  esac
+}
+
+reverse() {
+  local out=""
+  for name in "$@"; do out="$name $out"; done
+  echo "$out"
+}
+
+require_checked_commit() {
+  if [ -n "${ROBODOCS_SKIP_CHECK_GATE:-}" ]; then
+    echo "WARNING: ROBODOCS_SKIP_CHECK_GATE is set, the commit and check are not verified" >&2
+    return
+  fi
+  local head
+  head=$(git rev-parse HEAD) || refuse "this folder is not a git checkout"
+  [ -z "$(git status --porcelain)" ] || refuse "uncommitted changes (git status): commit or discard them"
+  [ "$(cat .check-passed 2>/dev/null)" = "$head" ] ||
+    refuse "no passing 'make check' recorded for commit ${head:0:7}: run it on this clean tree"
+}
+
+gate() {
+  case " $(targets "$1") " in
+    *" app "*) require_checked_commit ;;
+  esac
+}
+
+cmd_start() {
+  local names name dep
+  names=$(targets "$1")
+  for name in $names; do
+    if [ "$name" = app ] && [ "$names" != app ]; then
+      for dep in qdrant embed rerank llm; do wait_ready "$dep" 900; done
+    fi
+    "start_$name"
+    # The small models must be up before the answer model takes the rest of the memory.
+    case $name in
+      embed | rerank | guard) wait_ready "$name" 600 ;;
+      app) wait_ready app 300 ;;
+    esac
+  done
+}
+
+cmd_stop() {
+  local names name
+  names=$(targets "$1")
+  for name in $(reverse $names); do stop_one "$name"; done
+}
+
+service_status() {
+  local name=$1 healthy=no
+  if http_ok "$(health_url "$name")"; then healthy=yes; fi
+  case "$(is_running "$name" && echo ours || echo other) $healthy" in
+    "ours yes") echo "$name: ok (PID $(pid_of "$name"))" ;;
+    "ours no") echo "$name: running, not ready" ;;
+    "other yes") echo "$name: ok (started elsewhere)" ;;
+    "other no") echo "$name: not running" ;;
+  esac
+}
+
+cmd_status() {
+  local name
+  for name in qdrant embed rerank llm guard; do service_status "$name"; done
+  if ! is_running app; then
+    echo "app: not running (port $APP_PORT)"
+    return 1
+  fi
+  echo "app: running (PID $(pid_of app), port $APP_PORT, commit $(git log -1 --format=%h))"
+  echo "health: $(curl -s -m 5 "$(health_url app)" || echo 'no reply yet (see logs/app.log)')"
+}
+
+cmd_check() { PYTHONPATH="$PWD/backend" "$PYTHON" -m robodocs.llm.check; }
+
+cmd_logs() { tail -n 50 -f "logs/$1.log"; }
+
+command=${1:-}
+target=${2:-app}
+case $command in
+  start)
+    gate "$target"
+    cmd_start "$target"
+    ;;
+  stop) cmd_stop "$target" ;;
+  restart)
+    gate "$target"
+    cmd_stop "$target"
+    cmd_start "$target"
+    ;;
+  status) cmd_status ;;
+  check) cmd_check ;;
+  logs) cmd_logs "$target" ;;
+  *)
+    usage
+    exit 2
+    ;;
+esac

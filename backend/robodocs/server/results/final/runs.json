@@ -1,0 +1,166 @@
+[
+  {
+    "identity": {
+      "bundle": "think-27b-main",
+      "date": "2026-12-19",
+      "model": "qwen3.8-27b",
+      "config": "final, held-out questions",
+      "split": "test",
+      "prompt": "v3",
+      "commit": "3a44d57+changes",
+      "index_content_id": "pipeline-20261218",
+      "index_chunks": 45766,
+      "thinking": "True",
+      "temperature": 1.0,
+      "max_tokens": 8192
+    },
+    "manifest": {
+      "bundle": "think-27b-main",
+      "model": "qwen3.8-27b",
+      "config": "final, held-out questions",
+      "started": "2026-12-19 14:25:10",
+      "commit": "3a44d57+changes",
+      "check_version": null,
+      "prompt": "v3",
+      "thinking": true,
+      "model_weights": "Qwen/Qwen3.8-27B",
+      "top_k": 6,
+      "refusal_threshold": 0.5,
+      "rerank_model": "Qwen/Qwen3-Reranker-0.6B",
+      "embed_model": "Qwen/Qwen3-Embedding-0.6B",
+      "index": {
+        "content_id": "pipeline-20261218",
+        "chunks": 45766
+      },
+      "sampling": {
+        "temperature": 1.0,
+        "max_tokens": 8192,
+        "seed": 0
+      }
+    },
+    "scores_sha256": "00653197c609e51a503e370385ba92603b4a26935b415212c1df731135b1855a"
+  },
+  {
+    "identity": {
+      "bundle": "think-9b-main",
+      "date": "2026-12-19",
+      "model": "qwen3.5-9b",
+      "config": "final, held-out questions",
+      "split": "test",
+      "prompt": "v3",
+      "commit": "3a44d57+changes",
+      "index_content_id": "pipeline-20261218",
+      "index_chunks": 45766,
+      "thinking": "True",
+      "temperature": 1.0,
+      "max_tokens": 8192
+    },
+    "manifest": {
+      "bundle": "think-9b-main",
+      "model": "qwen3.5-9b",
+      "config": "final, held-out questions",
+      "started": "2026-12-19 12:58:22",
+      "commit": "3a44d57+changes",
+      "check_version": null,
+      "prompt": "v3",
+      "thinking": true,
+      "model_weights": "Qwen/Qwen3.5-9B",
+      "top_k": 6,
+      "refusal_threshold": 0.5,
+      "rerank_model": "Qwen/Qwen3-Reranker-0.6B",
+      "embed_model": "Qwen/Qwen3-Embedding-0.6B",
+      "index": {
+        "content_id": "pipeline-20261218",
+        "chunks": 45766
+      },
+      "sampling": {
+        "temperature": 1.0,
+        "max_tokens": 8192,
+        "seed": 0
+      }
+    },
+    "scores_sha256": "1dd69ac726cfe506ea79a2797a5df143564722b92e4fd092a0b36ea7c0bd5ff1"
+  },
+  {
+    "identity": {
+      "bundle": "final-27b-main",
+      "date": "2026-12-18",
+      "model": "qwen3.8-27b",
+      "config": "final, held-out questions",
+      "split": "test",
+      "prompt": "v3",
+      "commit": "3a44d57",
+      "index_content_id": "pipeline-20261218",
+      "index_chunks": 45766,
+      "thinking": "False",
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "manifest": {
+      "bundle": "final-27b-main",
+      "model": "qwen3.8-27b",
+      "config": "final, held-out questions",
+      "started": "2026-12-18 20:15:48",
+      "commit": "3a44d57",
+      "check_version": null,
+      "prompt": "v3",
+      "thinking": false,
+      "model_weights": "Qwen/Qwen3.8-27B",
+      "top_k": 6,
+      "refusal_threshold": 0.5,
+      "rerank_model": "Qwen/Qwen3-Reranker-0.6B",
+      "embed_model": "Qwen/Qwen3-Embedding-0.6B",
+      "index": {
+        "content_id": "pipeline-20261218",
+        "chunks": 45766
+      },
+      "sampling": {
+        "temperature": 0.0,
+        "max_tokens": 1024,
+        "seed": 0
+      }
+    },
+    "scores_sha256": "9974777ffa29286ef156b851c78448f9f92314093fff43864a88671f02c4b7d3"
+  },
+  {
+    "identity": {
+      "bundle": "final-9b-main",
+      "date": "2026-12-18",
+      "model": "qwen3.5-9b",
+      "config": "final, held-out questions",
+      "split": "test",
+      "prompt": "v3",
+      "commit": "3a44d57",
+      "index_content_id": "pipeline-20261218",
+      "index_chunks": 45766,
+      "thinking": "False",
+      "temperature": 0.0,
+      "max_tokens": 1024
+    },
+    "manifest": {
+      "bundle": "final-9b-main",
+      "model": "qwen3.5-9b",
+      "config": "final, held-out questions",
+      "started": "2026-12-18 19:44:36",
+      "commit": "3a44d57",
+      "check_version": null,
+      "prompt": "v3",
+      "thinking": false,
+      "model_weights": "Qwen/Qwen3.5-9B",
+      "top_k": 6,
+      "refusal_threshold": 0.5,
+      "rerank_model": "Qwen/Qwen3-Reranker-0.6B",
+      "embed_model": "Qwen/Qwen3-Embedding-0.6B",
+      "index": {
+        "content_id": "pipeline-20261218",
+        "chunks": 45766
+      },
+      "sampling": {
+        "temperature": 0.0,
+        "max_tokens": 1024,
+        "seed": 0
+      }
+    },
+    "scores_sha256": "de69e43980dbe362acbe490884b09dcd89ca3cef6d068e6c150bedf7ce936787"
+  }
+]

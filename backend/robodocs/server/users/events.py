@@ -1,0 +1,38 @@
+"""Names of audit log events (the event column of audit_log)."""
+
+from enum import StrEnum
+
+
+class AuditAction(StrEnum):
+    USER_CREATED = "user.created"
+    USER_APPROVED = "user.approved"
+    USER_REJECTED = "user.rejected"
+    USER_DELETED = "user.deleted"
+    ROLE_CHANGED = "user.role_changed"
+    USER_DISABLED = "user.disabled"
+    USER_ENABLED = "user.enabled"
+    PASSWORD_RESET = "user.password_reset"
+    TWO_FACTOR_RESET = "user.2fa_reset"
+    SESSIONS_REVOKED = "user.sessions_revoked"
+    REAUTH_FAILED = "admin.reauth_failed"
+    DENIED = "admin.denied"
+    ADMIN_BOOTSTRAPPED = "admin.bootstrapped"
+    SIGNUP_REQUESTED = "user.signup_requested"
+    PASSWORD_CHANGED = "user.password_changed"
+    PASSWORD_CHANGE_REFUSED = "user.password_change_refused"
+    TWO_FACTOR_DISABLED = "user.2fa_disabled"
+    TWO_FACTOR_DISABLE_REFUSED = "user.2fa_disable_refused"
+    ACCOUNT_LOCKED = "user.locked"
+
+    LOGIN_OK = "login_ok"
+    LOGIN_FAILED = "login_failed"
+    LOGIN_REFUSED = "login_refused"
+    LOGIN_2FA_PENDING = "password_ok_2fa_pending"
+    LEGACY_ACCOUNT_LOCKED = "account_locked"
+    RECOVERY_CODE_USED = "recovery_code_used"
+    LOGOUT = "logout"
+    LEGACY_PASSWORD_CHANGED = "password_changed"
+    LEGACY_PASSWORD_CHANGE_REFUSED = "password_change_refused"
+    TWO_FACTOR_ENABLED = "2fa_enabled"
+    RECOVERY_CODES_RENEWED = "recovery_codes_renewed"
+    RECOVERY_CODES_RENEW_REFUSED = "recovery_codes_renew_refused"

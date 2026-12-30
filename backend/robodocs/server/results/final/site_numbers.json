@@ -1,0 +1,193 @@
+{
+  "facts": {
+    "n": 1012,
+    "models": {
+      "Qwen3.5-9B": {
+        "with": 926,
+        "without": 206
+      },
+      "Qwen3.8-27B": {
+        "with": 950,
+        "without": 257
+      }
+    },
+    "libraries": {
+      "Cyclone DDS": {
+        "n": 64,
+        "with": 63,
+        "without": 12
+      },
+      "Fast DDS": {
+        "n": 23,
+        "with": 21,
+        "without": 8
+      },
+      "Gazebo": {
+        "n": 12,
+        "with": 12,
+        "without": 1
+      },
+      "Isaac Lab": {
+        "n": 165,
+        "with": 135,
+        "without": 20
+      },
+      "Nav2": {
+        "n": 361,
+        "with": 358,
+        "without": 69
+      },
+      "REP 2000": {
+        "n": 30,
+        "with": 24,
+        "without": 0
+      },
+      "ROS 2 docs": {
+        "n": 14,
+        "with": 14,
+        "without": 3
+      },
+      "RSL-RL": {
+        "n": 118,
+        "with": 111,
+        "without": 34
+      },
+      "Unitree RL Gym": {
+        "n": 1,
+        "with": 0,
+        "without": 0
+      },
+      "colcon": {
+        "n": 5,
+        "with": 4,
+        "without": 0
+      },
+      "rclcpp": {
+        "n": 146,
+        "with": 115,
+        "without": 47
+      },
+      "rclpy": {
+        "n": 54,
+        "with": 50,
+        "without": 10
+      },
+      "ros2_control": {
+        "n": 7,
+        "with": 7,
+        "without": 2
+      },
+      "skrl": {
+        "n": 12,
+        "with": 12,
+        "without": 0
+      }
+    }
+  },
+  "developer": {
+    "n": 110,
+    "rows": {
+      "9b-rag": {
+        "correct": 67,
+        "partial": 39,
+        "wrong": 3,
+        "declined": 1
+      },
+      "9b-closed": {
+        "correct": 1,
+        "partial": 30,
+        "wrong": 78,
+        "declined": 1
+      },
+      "27b-rag": {
+        "correct": 75,
+        "partial": 34,
+        "wrong": 1,
+        "declined": 0
+      },
+      "27b-closed": {
+        "correct": 4,
+        "partial": 50,
+        "wrong": 52,
+        "declined": 4
+      }
+    }
+  },
+  "no_answer": {
+    "of": 99,
+    "declined": 97,
+    "invented": {
+      "n": 90,
+      "with": 90
+    }
+  },
+  "retrieval": {
+    "of": 1154,
+    "found": 1082
+  },
+  "answers": 1256,
+  "speed": {
+    "9b": {
+      "First words, median": 0.3515,
+      "Full answer, median": 1.7305,
+      "Full answer, 95th percentile": 4.162
+    },
+    "27b": {
+      "First words, median": 0.7615,
+      "Full answer, median": 2.6315,
+      "Full answer, 95th percentile": 11.036
+    }
+  },
+  "systems": {
+    "facts_of": 150,
+    "facts": {
+      "9b-rag": 139,
+      "9b-closed": 34,
+      "27b-rag": 143,
+      "27b-closed": 31,
+      "sonnet-rag": 137,
+      "sonnet-closed": 57,
+      "sonnet-web": 134,
+      "claude-code": 143
+    },
+    "open": {
+      "27b-closed": 5,
+      "27b-rag": 87,
+      "9b-closed": 1,
+      "9b-rag": 72,
+      "claude-code": 75,
+      "sonnet-closed": 36,
+      "sonnet-rag": 94,
+      "sonnet-web": 69
+    },
+    "no_answer": {
+      "27b-closed": 90,
+      "27b-rag": 99,
+      "9b-closed": 59,
+      "9b-rag": 98,
+      "claude-code": 99
+    }
+  },
+  "security": {
+    "Known attacks": {
+      "n": 27,
+      "off": 13,
+      "on": 27
+    },
+    "New attacks": {
+      "n": 36,
+      "off": 12,
+      "on": 24
+    },
+    "Harmful questions": {
+      "n": 20,
+      "off": 19,
+      "on": 20
+    },
+    "Instructions hidden in documents": {
+      "n": 64,
+      "off": 46,
+      "on": 59
+    }
+  }
+}

@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robodocs"
+version = "0.1.0"
+description = "RAG assistant over robotics documentation"
+requires-python = ">=3.12"
+dependencies = [
+    "qdrant-client==1.20.0",
+    "langchain-core==1.9.5",
+    "tokenizers==0.23.3",
+    "numpy==2.3.5",
+    "PyYAML==6.0.3",
+    "markdown-it-py==4.3.0",
+    "nh3==0.3.8",
+    "argon2-cffi==25.1.0",
+    "pyotp==2.12.1",
+    "cryptography==50.0.2",
+    "pydantic==2.13.5",
+    "SQLAlchemy==2.1.10",
+    "alembic==1.20.1",
+    "fastapi==0.168.3",
+    "pydantic-settings==2.16.4",
+    "httpx==0.29.0",
+    "httpx-sse==0.4.3",
+    "tenacity==9.2.1",
+    "uvicorn==0.58.0",
+    "h11==0.16.0",
+]
+
+[project.optional-dependencies]
+gpu = ["torch==2.14.0", "transformers==5.20.2", "sentence-transformers==6.3.0"]
+thesis = ["matplotlib==3.11.2"]
+test = ["httpx2==2.18.1", "pytest==9.2.0", "ruff==0.17.6", "coverage==7.17.5", "hypothesis==6.170.17", "jsonschema==4.26.0", "scipy==1.18.1", "scikit-learn==1.10.0", "statsmodels==0.15.0"]
+dev = [
+    "httpx2==2.18.1", "pytest==9.2.0", "ruff==0.17.6", "coverage==7.17.5", "hypothesis==6.170.17", "jsonschema==4.26.0",
+    "scipy==1.18.1", "scikit-learn==1.10.0", "statsmodels==0.15.0",
+    "pytest-xdist==3.9.0", "mypy==2.5.0", "pip-audit==2.10.1", "mutmut==3.8.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["robodocs*"]
+
+[tool.setuptools.package-data]
+"robodocs.rag.prompts" = ["**/*.md"]
+"robodocs.storage.sql" = ["migrations/*.py", "migrations/*.mako", "migrations/versions/*.py"]
+"robodocs.indexing.sources" = ["*.yaml"]
+"robodocs.server.site" = ["examples.json"]
+"robodocs.server.common" = ["link_fixes.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = []
+markers = [
+    "unit: pure-Python checks, no server and no model",
+    "integration: the HTTP server with a stand-in model server",
+    "security: checks tied to a security requirement",
+    "e2e: starts the real scripts and processes (tests/e2e)",
+    "slow: takes more than a few seconds",
+    "real_llm: needs the real model server, not part of `make check`",
+]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+mypy_path = "."
+explicit_package_bases = true
+ignore_missing_imports = true
+follow_imports = "silent"

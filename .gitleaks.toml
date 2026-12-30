@@ -1,0 +1,14 @@
+title = "RoboDocs"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local files that are never committed"
+paths = [
+    '''(^|/)\.env$''',
+    '''(^|/)\.venv/''',
+    '''(^|/)node_modules/''',
+    '''(^|/)logs/''',
+    '''^results/[^/]+/answers\.jsonl$''',
+]

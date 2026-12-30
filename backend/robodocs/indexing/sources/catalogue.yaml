@@ -1,0 +1,1526 @@
+# The sources of the knowledge base. An unknown or missing field is an error.
+# Passages are numbered in this order, so add a new source at the end and never move an entry.
+#
+# label              version label, also the text of the choice in stacks.yaml
+# repo, ref, dir     repository, its branch or tag, and the folder inside RAG_DATA/raw
+# stack_words        words in the chosen versions that switch this source on
+# kind               reader: rst (default), markdown, example_code, python_api, cpp_api, ...
+# url                cited address with "{path}"; without it the file on GitHub is cited
+# skip, only         patterns of pages that are left out, or the only ones that are read
+# include, exclude   the same for paths of the repository (example_code)
+# release_notes      pages that are searched only for questions about versions
+# own_release_notes  release pages of this version, searched like all others
+# sparse             folders to check out; sources with the same clone share them
+
+ros2:
+  label: ROS 2 Jazzy
+  tool: ROS 2
+  domain: middleware
+  repo: https://github.com/ros2/ros2_documentation
+  ref: jazzy
+  dir: ros2_docs/source
+  url: https://docs.ros.org/en/jazzy/{path}.html
+  skip:
+  - Releases/*Complete-Changelog
+  - The-ROS2-Project/ROSCon-Content
+  stack_words:
+  - jazzy
+  own_release_notes:
+  - Releases/Release-Jazzy-Jalisco
+  - Releases/Release-Process
+  licence: CC-BY-4.0
+  terms: https://github.com/ros2/ros2_documentation/blob/jazzy/LICENSE
+
+isaaclab:
+  label: Isaac Lab 2.3.2
+  tool: Isaac Lab
+  domain: robot learning
+  repo: https://github.com/isaac-sim/IsaacLab
+  ref: v2.3.2
+  dir: isaaclab/docs/source
+  url: https://isaac-sim.github.io/IsaacLab/v2.3.2/source/{path}.html
+  skip:
+  - api/*
+  stack_words:
+  - isaac
+  own_release_notes: []
+  licence: BSD-3-Clause
+  terms: https://github.com/isaac-sim/IsaacLab/blob/v2.3.2/LICENSE
+
+# The official table of versions for every ROS 2 distribution; the Jazzy pages do not have it.
+ros2-reps:
+  label: REP 2000 (all ROS 2 distros)
+  tool: ROS 2
+  domain: middleware
+  repo: https://github.com/ros-infrastructure/rep
+  ref: master
+  dir: reps
+  url: https://www.ros.org/reps/{path}.html
+  skip: []
+  only:
+  - rep-2000
+  tables_to_text: true
+  stack_words:
+  - jazzy
+  - humble
+  - lyrical
+  own_release_notes: []
+  licence: public domain (stated in rep-2000.rst, section Copyright)
+  terms: https://github.com/ros-infrastructure/rep/blob/master/rep-2000.rst
+
+ros2-humble:
+  label: ROS 2 Humble
+  tool: ROS 2
+  domain: middleware
+  repo: https://github.com/ros2/ros2_documentation
+  ref: humble
+  dir: ros2_docs_humble/source
+  url: https://docs.ros.org/en/humble/{path}.html
+  skip:
+  - Releases/*Complete-Changelog
+  - The-ROS2-Project/ROSCon-Content
+  stack_words:
+  - humble
+  own_release_notes:
+  - Releases/Release-Humble-Hawksbill
+  - Releases/Release-Process
+  licence: CC-BY-4.0
+  terms: https://github.com/ros2/ros2_documentation/blob/humble/LICENSE
+
+ros2-lyrical:
+  label: ROS 2 Lyrical
+  tool: ROS 2
+  domain: middleware
+  repo: https://github.com/ros2/ros2_documentation
+  ref: lyrical
+  dir: ros2_docs_lyrical/source
+  url: https://docs.ros.org/en/lyrical/{path}.html
+  skip:
+  - Releases/*Complete-Changelog
+  - The-ROS2-Project/ROSCon-Content
+  stack_words:
+  - lyrical
+  own_release_notes:
+  - Releases/Release-Lyrical-Luth
+  - Releases/Release-Process
+  - Releases/lyrical/release-timeline
+  - Releases/lyrical/supported-platforms
+  licence: CC-BY-4.0
+  terms: https://github.com/ros2/ros2_documentation/blob/lyrical/LICENSE
+
+# The official API pages are empty in the repository, so the docstrings are read from the code.
+isaaclab-api:
+  label: Isaac Lab 2.3.2
+  tool: Isaac Lab
+  domain: robot learning
+  kind: python_api
+  repo: https://github.com/isaac-sim/IsaacLab
+  ref: v2.3.2
+  dir: isaaclab
+  code_roots:
+  - source/isaaclab
+  - source/isaaclab_rl
+  - source/isaaclab_mimic
+  - source/isaaclab_contrib
+  - source/isaaclab_tasks
+  docs_dir: docs/source
+  url: https://isaac-sim.github.io/IsaacLab/v2.3.2/source/{path}.html
+  licence: 'BSD-3-Clause (isaaclab_mimic: Apache-2.0)'
+  terms: https://github.com/isaac-sim/IsaacLab/blob/v2.3.2/LICENSE
+  stack_words:
+  - isaac
+
+# No url: the official API pages of rclpy are empty, so the file on GitHub is cited.
+rclpy-jazzy-api:
+  label: ROS 2 Jazzy
+  tool: rclpy
+  domain: middleware
+  kind: python_api
+  repo: https://github.com/ros2/rclpy
+  ref: jazzy
+  dir: rclpy_jazzy
+  code_roots:
+  - rclpy
+  docs_dir: rclpy/docs/source
+  licence: Apache-2.0
+  terms: https://github.com/ros2/rclpy/blob/jazzy/LICENSE
+  stack_words:
+  - jazzy
+
+rclpy-humble-api:
+  label: ROS 2 Humble
+  tool: rclpy
+  domain: middleware
+  kind: python_api
+  repo: https://github.com/ros2/rclpy
+  ref: humble
+  dir: rclpy_humble
+  code_roots:
+  - rclpy
+  docs_dir: rclpy/docs/source
+  licence: Apache-2.0
+  terms: https://github.com/ros2/rclpy/blob/humble/LICENSE
+  stack_words:
+  - humble
+
+rclcpp-jazzy-api:
+  label: ROS 2 Jazzy
+  tool: rclcpp
+  domain: middleware
+  kind: cpp_api
+  repo: https://github.com/ros2/rclcpp
+  ref: jazzy
+  dir: rclcpp_jazzy
+  packages:
+  - rclcpp
+  - rclcpp_action
+  - rclcpp_lifecycle
+  - rclcpp_components
+  url: https://docs.ros.org/en/jazzy/p/{path}.html
+  licence: Apache-2.0
+  terms: https://github.com/ros2/rclcpp/blob/jazzy/LICENSE
+  stack_words:
+  - jazzy
+
+rclcpp-humble-api:
+  label: ROS 2 Humble
+  tool: rclcpp
+  domain: middleware
+  kind: cpp_api
+  repo: https://github.com/ros2/rclcpp
+  ref: humble
+  dir: rclcpp_humble
+  packages:
+  - rclcpp
+  - rclcpp_action
+  - rclcpp_lifecycle
+  - rclcpp_components
+  url: https://docs.ros.org/en/humble/p/{path}.html
+  licence: Apache-2.0
+  terms: https://github.com/ros2/rclcpp/blob/humble/LICENSE
+  stack_words:
+  - humble
+
+ros2-examples-jazzy:
+  label: ROS 2 Jazzy
+  tool: ROS 2
+  domain: middleware
+  kind: example_code
+  repo: https://github.com/ros2/examples
+  ref: jazzy
+  dir: ros2_examples_jazzy
+  include:
+  - '*'
+  exclude:
+  - '*/test/*'
+  - '*setup.py'
+  licence: Apache-2.0
+  terms: https://github.com/ros2/examples/blob/jazzy/LICENSE
+  stack_words:
+  - jazzy
+
+ros2-examples-humble:
+  label: ROS 2 Humble
+  tool: ROS 2
+  domain: middleware
+  kind: example_code
+  repo: https://github.com/ros2/examples
+  ref: humble
+  dir: ros2_examples_humble
+  include:
+  - '*'
+  exclude:
+  - '*/test/*'
+  - '*setup.py'
+  licence: Apache-2.0
+  terms: https://github.com/ros2/examples/blob/humble/LICENSE
+  stack_words:
+  - humble
+
+ros2-demos-jazzy:
+  label: ROS 2 Jazzy
+  tool: ROS 2
+  domain: middleware
+  kind: example_code
+  repo: https://github.com/ros2/demos
+  ref: jazzy
+  dir: ros2_demos_jazzy
+  include:
+  - '*'
+  exclude:
+  - '*/test/*'
+  - '*setup.py'
+  licence: Apache-2.0
+  terms: https://github.com/ros2/demos/blob/jazzy/LICENSE
+  stack_words:
+  - jazzy
+
+ros2-demos-humble:
+  label: ROS 2 Humble
+  tool: ROS 2
+  domain: middleware
+  kind: example_code
+  repo: https://github.com/ros2/demos
+  ref: humble
+  dir: ros2_demos_humble
+  include:
+  - '*'
+  exclude:
+  - '*/test/*'
+  - '*setup.py'
+  licence: Apache-2.0
+  terms: https://github.com/ros2/demos/blob/humble/LICENSE
+  stack_words:
+  - humble
+
+# Benchmarks are left out; isaaclab_tasks.utils is already in isaaclab-api.
+isaaclab-examples:
+  label: Isaac Lab 2.3.2
+  tool: Isaac Lab
+  domain: robot learning
+  kind: example_code
+  repo: https://github.com/isaac-sim/IsaacLab
+  ref: v2.3.2
+  dir: isaaclab
+  include:
+  - scripts/*
+  - source/isaaclab_tasks/isaaclab_tasks/manager_based/*
+  - source/isaaclab_tasks/isaaclab_tasks/direct/*
+  exclude:
+  - scripts/benchmarks/*
+  - '*/test/*'
+  licence: 'BSD-3-Clause (scripts/imitation_learning/isaaclab_mimic: Apache-2.0)'
+  terms: https://github.com/isaac-sim/IsaacLab/blob/v2.3.2/LICENSE
+  stack_words:
+  - isaac
+
+# The repository has no Humble branch, so there is no Nav2 for Humble.
+nav2-jazzy:
+  label: ROS 2 Jazzy
+  tool: Nav2
+  domain: navigation
+  kind: markdown
+  repo: https://github.com/ros-navigation/docs.nav2.org
+  ref: jazzy
+  dir: nav2_docs_jazzy/docs
+  url: https://docs.nav2.org/jazzy/{path}
+  skip:
+  - README
+  - '*/CancelCoverage'
+  - '*/ComputeCoveragePath'
+  variables:
+    ros2_distro: jazzy
+  release_notes:
+  - configuration_and_development/migration_guides/*
+  own_release_notes:
+  - configuration_and_development/migration_guides/iron/Iron
+  licence: Apache-2.0
+  terms: https://github.com/ros-navigation/docs.nav2.org/blob/jazzy/LICENSE
+  stack_words:
+  - jazzy
+
+# Only Humble: the main branch follows ROS 2 Rolling.
+moveit2-humble:
+  label: ROS 2 Humble
+  tool: MoveIt 2
+  domain: manipulation
+  repo: https://github.com/moveit/moveit2_tutorials
+  ref: humble
+  dir: moveit2_tutorials_humble
+  url: https://moveit.picknik.ai/humble/{path}.html
+  skip:
+  - _*
+  - '*/_*'
+  - doc/api/api
+  expand_includes: true
+  own_release_notes: []
+  licence: BSD-3-Clause
+  terms: https://github.com/moveit/moveit2_tutorials/blob/humble/LICENSE.txt
+  stack_words:
+  - humble
+
+ros2-control-jazzy:
+  label: ROS 2 Jazzy
+  kind: ros2_control
+  repo: https://github.com/ros-controls/ros2_control
+  ref: jazzy
+  dir: ros2_control_jazzy
+  url: https://control.ros.org/jazzy/doc/ros2_control/{path}.html
+  only:
+  - doc/*
+  - controller_manager/doc/*
+  - hardware_interface/doc/*
+  - ros2controlcli/doc/*
+  skip: []
+  distro: jazzy
+  release_notes:
+  - doc/migration
+  - doc/release_notes
+  own_release_notes:
+  - doc/migration
+  - doc/release_notes
+  tool: ros2_control
+  domain: robot control
+  licence: Apache-2.0
+  terms: https://github.com/ros-controls/ros2_control/blob/jazzy/LICENSE
+  stack_words:
+  - jazzy
+
+mujoco-3.3.7:
+  label: MuJoCo 3.3.7
+  kind: mujoco
+  repo: https://github.com/google-deepmind/mujoco
+  ref: 3.3.7
+  dir: mujoco_3_3_7/doc
+  url: https://mujoco.readthedocs.io/en/3.3.7/{path}.html
+  only:
+  - overview
+  - modeling
+  - python
+  - computation/index
+  - computation/fluid
+  - programming/index
+  - programming/simulation
+  - programming/visualization
+  - programming/ui
+  - programming/modeledit
+  - programming/samples
+  - programming/extension
+  skip: []
+  own_release_notes: []
+  stack_words:
+  - mujoco
+  tool: MuJoCo
+  domain: simulation
+  licence: CC-BY-4.0
+  terms: https://github.com/google-deepmind/mujoco/blob/f1d45bd5422c74beddfb0d1deb590a02583d21de/README.md#license-and-disclaimer
+
+# The site has no folder for this version, so latest is cited.
+skrl-2.1.2:
+  label: skrl 2.1.2
+  kind: rst
+  repo: https://github.com/Toni-SM/skrl
+  ref: 2.1.2
+  dir: skrl/docs/source
+  url: https://skrl.readthedocs.io/en/latest/{path}.html
+  skip:
+  - '404'
+  own_release_notes: []
+  stack_words:
+  - skrl
+  tool: skrl
+  domain: robot learning
+  licence: MIT
+  terms: https://github.com/Toni-SM/skrl/blob/819e8b1bcb173bec6c9d1c742278f96ab35e033d/LICENSE
+
+# A choice of files; the others differ only in the algorithm or the backend.
+skrl-examples:
+  label: skrl 2.1.2
+  tool: skrl
+  domain: robot learning
+  kind: example_code
+  repo: https://github.com/Toni-SM/skrl
+  ref: 2.1.2
+  dir: skrl
+  include:
+  - examples/gymnasium/torch_gymnasium_cartpole_dqn.py
+  - examples/gymnasium/torch_gymnasium_pendulum_ppo.py
+  - examples/gymnasium/torch_gymnasium_pendulum_ddpg.py
+  - examples/gymnasium/torch_gymnasium_pendulum_sac.py
+  - examples/gymnasium/torch_gymnasium_frozen_lake_q_learning.py
+  - examples/isaaclab/torch_ant_direct_sac.py
+  - examples/isaaclab/torch_cartpole_direct_box_box_ppo.py
+  exclude: []
+  licence: MIT
+  terms: https://github.com/Toni-SM/skrl/blob/819e8b1bcb173bec6c9d1c742278f96ab35e033d/LICENSE
+  stack_words:
+  - skrl
+
+sb3-2.9.2:
+  label: Stable-Baselines3 2.9.2
+  kind: markdown
+  html_urls: true
+  anchors: sphinx
+  repo: https://github.com/DLR-RM/stable-baselines3
+  ref: v2.9.2
+  dir: sb3/docs
+  only:
+  - guide/*
+  url: https://stable-baselines3.readthedocs.io/en/master/{path}.html
+  skip: []
+  own_release_notes: []
+  release_notes:
+  - guide/migration
+  stack_words:
+  - stable-baselines3
+  - stable baselines3
+  - sb3
+  tool: Stable-Baselines3
+  domain: robot learning
+  licence: MIT
+  terms: https://github.com/DLR-RM/stable-baselines3/blob/0cdcd200deef06b9ad0af72f6ddfb07c06c6df39/LICENSE
+
+colcon:
+  label: colcon
+  kind: rst
+  repo: https://github.com/colcon/colcon.readthedocs.org
+  ref: main
+  dir: colcon
+  url: https://colcon.readthedocs.io/en/released/{path}.html
+  skip:
+  - index
+  - developer/contribution
+  - developer/release
+  - developer/changelog
+  own_release_notes: []
+  stack_words:
+  - colcon
+  tool: colcon
+  domain: build tools
+  licence: CC-BY-4.0
+  terms: https://github.com/colcon/colcon.readthedocs.org/blob/50698a088d95feff6eace0b3dbb589643831479b/LICENSE
+
+cyclonedds:
+  label: Cyclone DDS
+  kind: rst
+  repo: https://github.com/eclipse-cyclonedds/cyclonedds
+  ref: master
+  dir: cyclonedds/docs/manual
+  url: https://cyclonedds.io/docs/cyclonedds/latest/{path}.html
+  only:
+  - about_dds/*
+  - config/*
+  - getting_started/*
+  - installation/*
+  - security/*
+  - shared_memory/*
+  - idl/*
+  - examples/*
+  - glossary
+  skip:
+  - '*.part'
+  - '*/*.part'
+  - '*/*/*.part'
+  - about_dds/contributing
+  - about_dds/disclaimer*
+  own_release_notes: []
+  stack_words:
+  - cyclone
+  - cyclonedds
+  tool: Cyclone DDS
+  domain: middleware
+  licence: EPL-2.0 OR EDL-1.0
+  terms: https://github.com/eclipse-cyclonedds/cyclonedds/blob/02ea8a22caad149e4c17d0bac2337c6f3493a7ed/LICENSE
+
+rsl-rl:
+  label: RSL-RL
+  kind: rst
+  repo: https://github.com/leggedrobotics/rsl_rl
+  ref: main
+  dir: rsl_rl/docs
+  url: https://leggedrobotics.github.io/rsl_rl/{path}.html
+  only:
+  - guide/*
+  skip:
+  - guide/contribution
+  own_release_notes: []
+  stack_words:
+  - rsl_rl
+  - rsl-rl
+  - rslrl
+  tool: RSL-RL
+  domain: robot learning
+  licence: BSD-3-Clause
+  terms: https://github.com/leggedrobotics/rsl_rl/blob/4c9900fe242805266b30a91cd75302a6ad376833/LICENSE
+
+lerobot:
+  label: LeRobot
+  kind: markdown
+  ext: .mdx
+  html_urls: true
+  anchors: hf
+  repo: https://github.com/huggingface/lerobot
+  ref: main
+  dir: lerobot/docs/source
+  url: https://huggingface.co/docs/lerobot/{path}
+  skip:
+  - api/*
+  - writing_docstrings
+  - adding_benchmarks
+  own_release_notes: []
+  stack_words:
+  - lerobot
+  tool: LeRobot
+  domain: robot learning
+  licence: Apache-2.0
+  terms: https://github.com/huggingface/lerobot/blob/c2a086e24fa20911bf060ee5cffbc0e1dbfd96ad/LICENSE
+
+# The label names the version, because ROS 2 Jazzy comes with an older one.
+fastdds-3.6.2:
+  label: Fast DDS 3.6.2
+  kind: rst
+  sphinx_expand:
+    srcdir: docs
+    aliases:
+    - 03-exports/aliases.include
+    - 03-exports/aliases-api.include
+  repo: https://github.com/eProsima/Fast-DDS-docs
+  ref: v3.6.2
+  dir: Fast-DDS-docs/docs
+  url: https://fast-dds.docs.eprosima.com/en/v3.6.2/{path}.html
+  only:
+  - fastdds/*
+  - fastddscli/*
+  - fastddsgen/*
+  - installation/*
+  - notes/notes
+  skip:
+  - fastdds/api_reference/*
+  - fastdds/python_api_reference/*
+  - '*/includes/*'
+  - '*/includes'
+  - fastdds/getting_started/simple_python_app/*
+  - fastddsgen/python_bindings
+  own_release_notes: []
+  stack_words:
+  - fast dds
+  - fastdds
+  - fast-dds
+  - fastrtps
+  - fast rtps
+  tool: Fast DDS
+  domain: middleware
+  licence: Apache-2.0
+  terms: https://github.com/eProsima/Fast-DDS-docs/blob/ed2213b8e8d175ed4265392d3240322873bbdd77/LICENSE
+
+unitree-rl-gym:
+  label: Unitree RL GYM
+  kind: markdown
+  repo: https://github.com/unitreerobotics/unitree_rl_gym
+  ref: main
+  dir: unitree_rl_gym
+  url: https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/{path}.md
+  only:
+  - README
+  - doc/setup_en
+  - deploy/deploy_real/README
+  - legged_gym/envs/h1_2/README
+  skip: []
+  own_release_notes: []
+  html_urls: true
+  stack_words:
+  - unitree_rl_gym
+  - unitree rl gym
+  tool: Unitree RL GYM
+  domain: robot learning
+  licence: BSD-3-Clause
+  terms: https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/LICENSE
+
+unitree-sdk2-python:
+  label: Unitree SDK
+  kind: markdown
+  repo: https://github.com/unitreerobotics/unitree_sdk2_python
+  ref: master
+  dir: unitree_sdk2_python
+  url: https://github.com/unitreerobotics/unitree_sdk2_python/blob/814556d15970dd2ecf1c9984e845ca02ab07e206/{path}.md
+  only:
+  - README
+  skip: []
+  own_release_notes: []
+  html_urls: true
+  stack_words:
+  - unitree sdk
+  - unitree_sdk2
+  - unitree_sdk2_python
+  - unitree_ros2
+  tool: Unitree SDK
+  domain: robot control
+  licence: BSD-3-Clause
+  terms: https://github.com/unitreerobotics/unitree_sdk2_python/blob/814556d15970dd2ecf1c9984e845ca02ab07e206/LICENSE
+
+# A choice of files; the others repeat the same pattern for other robots.
+unitree-sdk-examples:
+  label: Unitree SDK
+  tool: Unitree SDK
+  domain: robot control
+  kind: example_code
+  repo: https://github.com/unitreerobotics/unitree_sdk2_python
+  ref: 814556d15970dd2ecf1c9984e845ca02ab07e206
+  dir: unitree_sdk2_python_examples
+  include:
+  - example/go2/high_level/go2_sport_client.py
+  - example/go2/low_level/go2_stand_example.py
+  - example/g1/high_level/g1_loco_client_example.py
+  - example/g1/high_level/g1_arm_action_example.py
+  - example/g1/low_level/g1_low_level_example.py
+  - example/h1/high_level/h1_loco_client_example.py
+  exclude: []
+  licence: BSD-3-Clause
+  terms: https://github.com/unitreerobotics/unitree_sdk2_python/blob/814556d15970dd2ecf1c9984e845ca02ab07e206/LICENSE
+  stack_words:
+  - unitree sdk
+
+unitree-ros2:
+  label: Unitree SDK
+  kind: markdown
+  repo: https://github.com/unitreerobotics/unitree_ros2
+  ref: master
+  dir: unitree_ros2
+  url: https://github.com/unitreerobotics/unitree_ros2/blob/668d1ec5a05d1c38d3306bdca7d59f2ba3581a88/{path}.md
+  only:
+  - README
+  skip: []
+  own_release_notes: []
+  html_urls: true
+  stack_words:
+  - unitree sdk
+  - unitree_sdk2
+  - unitree_sdk2_python
+  - unitree_ros2
+  tool: Unitree SDK
+  domain: robot control
+  licence: BSD-3-Clause
+  terms: https://github.com/unitreerobotics/unitree_ros2/blob/668d1ec5a05d1c38d3306bdca7d59f2ba3581a88/LICENSE
+
+booster-gym:
+  label: Booster
+  kind: markdown
+  repo: https://github.com/BoosterRobotics/booster_gym
+  ref: main
+  dir: booster_gym
+  url: https://github.com/BoosterRobotics/booster_gym/blob/da396a06d6eed99e2de72d7749c48ee8748950f9/{path}.md
+  only:
+  - README
+  - deploy/README
+  skip: []
+  own_release_notes: []
+  html_urls: true
+  stack_words:
+  - booster
+  tool: Booster
+  domain: robot learning
+  licence: Apache-2.0
+  terms: https://github.com/BoosterRobotics/booster_gym/blob/da396a06d6eed99e2de72d7749c48ee8748950f9/LICENSE
+
+booster-train:
+  label: Booster
+  kind: markdown
+  repo: https://github.com/BoosterRobotics/booster_train
+  ref: main
+  dir: booster_train
+  url: https://github.com/BoosterRobotics/booster_train/blob/83037fde138c49cd8d6459a4b592538e6e979ffb/{path}.md
+  only:
+  - README
+  skip: []
+  own_release_notes: []
+  html_urls: true
+  stack_words:
+  - booster
+  tool: Booster
+  domain: robot learning
+  licence: Apache-2.0
+  terms: https://github.com/BoosterRobotics/booster_train/blob/83037fde138c49cd8d6459a4b592538e6e979ffb/LICENSE
+
+# A choice of files; the others repeat the same pattern.
+booster-sdk-examples:
+  label: Booster
+  tool: Booster
+  domain: robot control
+  kind: example_code
+  repo: https://github.com/BoosterRobotics/booster_robotics_sdk
+  ref: 87a9a26d06a94ddd50968e7576f1170f6fa5a80f
+  dir: booster_robotics_sdk_examples
+  include:
+  - example/high_level/b1_loco_example_client.cpp
+  - example/low_level/b1_low_sdk_example.cpp
+  - example/low_level/low_level_publisher.cpp
+  - example/low_level/low_level_subscriber.cpp
+  - example/low_level/battery_state_subscriber.cpp
+  - example/low_level/odometer_example.cpp
+  exclude: []
+  licence: Apache-2.0
+  terms: https://github.com/BoosterRobotics/booster_robotics_sdk/blob/87a9a26d06a94ddd50968e7576f1170f6fa5a80f/LICENSE
+  stack_words:
+  - booster
+
+booster-sdk:
+  label: Booster
+  kind: markdown
+  repo: https://github.com/BoosterRobotics/booster_robotics_sdk
+  ref: main
+  dir: booster_robotics_sdk
+  url: https://github.com/BoosterRobotics/booster_robotics_sdk/blob/87a9a26d06a94ddd50968e7576f1170f6fa5a80f/{path}.md
+  only:
+  - README
+  skip: []
+  own_release_notes: []
+  html_urls: true
+  stack_words:
+  - booster
+  tool: Booster
+  domain: robot control
+  licence: Apache-2.0
+  terms: https://github.com/BoosterRobotics/booster_robotics_sdk/blob/87a9a26d06a94ddd50968e7576f1170f6fa5a80f/LICENSE
+
+gymnasium-1.4.0:
+  label: Gymnasium 1.4.0
+  kind: markdown
+  anchors: sphinx
+  repo: https://github.com/Farama-Foundation/Gymnasium
+  ref: v1.4.0
+  dir: gymnasium/docs
+  only:
+  - introduction/*
+  - api/env
+  - api/registry
+  - api/spaces
+  - api/vector
+  - api/wrappers
+  - api/utils
+  - api/functional
+  - api/wrappers/table
+  url: https://gymnasium.farama.org/{path}
+  skip: []
+  own_release_notes: []
+  release_notes:
+  - introduction/migration_guide
+  stack_words:
+  - gymnasium
+  tool: Gymnasium
+  domain: robot learning
+  licence: MIT
+  terms: https://github.com/Farama-Foundation/Gymnasium/blob/8ba8c3a63bb4e000b7f33923f43d292acac07be1/LICENSE
+
+# Jazzy belongs to Gazebo Harmonic and Humble to Gazebo Fortress (REP 2000).
+gazebo-harmonic:
+  label: ROS 2 Jazzy
+  tool: Gazebo Harmonic
+  domain: simulation
+  kind: markdown
+  repo: https://github.com/gazebosim/docs
+  ref: master
+  dir: gazebo_docs
+  nav: harmonic/index.yaml
+  url: https://gazebosim.org/docs/harmonic/{path}
+  anchors: sphinx
+  skip:
+  - fuel_content_deletion_policy
+  - fuel_copyright
+  - fuel_data_policy
+  - fuel_fair_use
+  - maintainers
+  - projects_using_gazebo
+  - roadmap
+  release_notes: []
+  own_release_notes: []
+  licence: CC-BY-4.0
+  terms: https://github.com/gazebosim/docs/blob/master/LICENSE
+  stack_words:
+  - jazzy
+
+gazebo-fortress:
+  label: ROS 2 Humble
+  tool: Gazebo Fortress
+  domain: simulation
+  kind: markdown
+  repo: https://github.com/gazebosim/docs
+  ref: master
+  dir: gazebo_docs
+  nav: fortress/index.yaml
+  url: https://gazebosim.org/docs/fortress/{path}
+  anchors: sphinx
+  skip:
+  - fuel_content_deletion_policy
+  - fuel_copyright
+  - fuel_data_policy
+  - fuel_fair_use
+  - maintainers
+  - projects_using_gazebo
+  - roadmap
+  release_notes: []
+  own_release_notes: []
+  licence: CC-BY-4.0
+  terms: https://github.com/gazebosim/docs/blob/master/LICENSE
+  stack_words:
+  - humble
+
+ros2-controllers-jazzy:
+  label: ROS 2 Jazzy
+  tool: ros2_control
+  domain: robot control
+  kind: ros2_control
+  repo: https://github.com/ros-controls/ros2_controllers
+  ref: jazzy
+  dir: ros2_controllers_jazzy
+  url: https://control.ros.org/jazzy/doc/ros2_controllers/{path}.html
+  only:
+  - doc/*
+  - '*/doc/*'
+  skip:
+  - ros2_controllers/doc/*
+  distro: jazzy
+  release_notes:
+  - doc/migration
+  - doc/release_notes
+  own_release_notes:
+  - doc/migration
+  - doc/release_notes
+  licence: Apache-2.0
+  terms: https://github.com/ros-controls/ros2_controllers/blob/jazzy/LICENSE
+  stack_words:
+  - jazzy
+
+ros2-control-demos-jazzy:
+  label: ROS 2 Jazzy
+  tool: ros2_control
+  domain: robot control
+  kind: ros2_control
+  repo: https://github.com/ros-controls/ros2_control_demos
+  ref: jazzy
+  dir: ros2_control_demos_jazzy
+  url: https://control.ros.org/jazzy/doc/ros2_control_demos/{path}.html
+  only:
+  - doc/*
+  - example_*/doc/*
+  skip: []
+  distro: jazzy
+  own_release_notes: []
+  licence: Apache-2.0
+  terms: https://github.com/ros-controls/ros2_control_demos/blob/jazzy/LICENSE
+  stack_words:
+  - jazzy
+
+ros2-control-demos-jazzy-examples:
+  label: ROS 2 Jazzy
+  tool: ros2_control
+  domain: robot control
+  kind: example_code
+  repo: https://github.com/ros-controls/ros2_control_demos
+  ref: jazzy
+  dir: ros2_control_demos_jazzy
+  include:
+  - example_*/hardware/*
+  - example_*/controller/*
+  - example_*/controllers/*
+  - example_*/bringup/*
+  - example_*/description/launch/*
+  - example_*/reference_generator/*
+  exclude:
+  - '*/test/*'
+  licence: Apache-2.0
+  terms: https://github.com/ros-controls/ros2_control_demos/blob/jazzy/LICENSE
+  stack_words:
+  - jazzy
+
+rmw-zenoh-jazzy:
+  label: ROS 2 Jazzy
+  tool: rmw_zenoh
+  domain: middleware
+  kind: markdown
+  html_urls: true
+  repo: https://github.com/ros2/rmw_zenoh
+  ref: jazzy
+  dir: rmw_zenoh_jazzy
+  url: https://github.com/ros2/rmw_zenoh/blob/jazzy/{path}.md
+  only:
+  - README
+  - docs/design
+  - zenoh_security_tools/README
+  skip: []
+  own_release_notes: []
+  licence: Apache-2.0
+  terms: https://github.com/ros2/rmw_zenoh/blob/jazzy/LICENSE
+  stack_words:
+  - jazzy
+
+rosbag2-jazzy:
+  label: ROS 2 Jazzy
+  tool: rosbag2
+  domain: middleware
+  kind: markdown
+  html_urls: true
+  repo: https://github.com/ros2/rosbag2
+  ref: jazzy
+  dir: rosbag2_jazzy
+  url: https://github.com/ros2/rosbag2/blob/jazzy/{path}.md
+  only:
+  - README
+  - docs/*
+  - rosbag2_py/README
+  - rosbag2_storage_mcap/README
+  - rosbag2_storage_sqlite3/README
+  skip: []
+  own_release_notes: []
+  licence: Apache-2.0
+  terms: https://github.com/ros2/rosbag2/blob/jazzy/LICENSE
+  stack_words:
+  - jazzy
+
+# docs.ros.org has no Jazzy page of this package, so the file on GitHub is cited.
+robot-localization-jazzy:
+  label: ROS 2 Jazzy
+  tool: robot_localization
+  domain: navigation
+  kind: rst
+  repo: https://github.com/cra-ros-pkg/robot_localization
+  ref: jazzy-devel
+  dir: robot_localization_jazzy/doc
+  url: https://github.com/cra-ros-pkg/robot_localization/blob/jazzy-devel/doc/{path}.rst
+  skip:
+  - CHANGELOG
+  own_release_notes: []
+  licence: BSD-3-Clause (LICENSE; package.xml states Apache-2.0)
+  terms: https://github.com/cra-ros-pkg/robot_localization/blob/jazzy-devel/LICENSE
+  stack_words:
+  - jazzy
+
+px4-v1.18:
+  label: PX4 v1.18
+  tool: PX4
+  domain: aerial robotics
+  kind: markdown
+  html_urls: true
+  repo: https://github.com/PX4/PX4-Autopilot
+  ref: v1.18.0
+  dir: px4/docs/en
+  sparse:
+  - docs/en
+  url: https://docs.px4.io/v1.18/en/{path}
+  skip:
+  - SUMMARY
+  - _sidebar
+  - msg_docs/*
+  - modules/modules_*
+  - advanced_config/parameter_reference
+  - airframes/airframe_reference
+  - middleware/dds_topics
+  - contribute/*
+  - releases/main
+  - advanced_features/rtk-gps
+  - advanced_features/traffic_avoidance_adsb
+  - advanced_features/traffic_avoidance_utm
+  - advanced/neural_networks
+  - assembly/quick_start_cuav_v5_nano
+  - assembly/quick_start_cuav_v5_plus
+  - complete_vehicles_mc/crazyflie2
+  - complete_vehicles/crazyflie2
+  - complete_vehicles/crazyflie21
+  - complete_vehicles/holybro_kopis2
+  - complete_vehicles/mindracer_BNF_RTF
+  - complete_vehicles/mindracer210
+  - complete_vehicles/modalai_starling
+  - complete_vehicles/nanomind110
+  - complete_vehicles/px4_vision_kit
+  - computer_vision/obstacle_avoidance
+  - computer_vision/safe_landing
+  - dev_setup/dev_env_linux
+  - dev_setup/dev_env_windows
+  - flight_controller/arkpab
+  - flight_controller/arkv6x
+  - flight_controller/auav_x2
+  - flight_controller/cuav_v5_nano
+  - flight_controller/cuav_v5_plus
+  - flight_controller/cuav_v5
+  - flight_controller/cuav_x7
+  - flight_controller/holybro_pix32
+  - flight_controller/kakutef7
+  - flight_controller/modalai_fc_v1
+  - flight_controller/modalai_voxl_flight
+  - flight_controller/mro_x2.1
+  - flight_controller/nxp_rddrone_fmuk66
+  - flight_controller/ocpoc_zynq
+  - flight_controller/omnibus_f4_sd
+  - flight_controller/pixfalcon
+  - flight_controller/pixhack_v3
+  - flight_controller/pixhawk_mini
+  - flight_controller/pixhawk
+  - flight_controller/pixhawk3_pro
+  - flight_controller/pixhawk4_mini
+  - flight_modes_fw/offboard
+  - flight_modes_mc/offboard
+  - flight_modes_vtol/offboard
+  - flight_modes/acro_fw
+  - flight_modes/acro_mc
+  - flight_modes/altitude_fw
+  - flight_modes/altitude_mc
+  - flight_modes/follow_me
+  - flight_modes/hold
+  - flight_modes/manual_fw
+  - flight_modes/manual_stabilized_mc
+  - flight_modes/mission
+  - flight_modes/orbit
+  - flight_modes/position_fw
+  - flight_modes/position_mc
+  - flight_modes/stabilized_fw
+  - flight_modes/takeoff
+  - flying/basic_flying
+  - getting_started/flight_modes
+  - gps_compass/gps_hex_here2
+  - gps_compass/rtk_gps_hex_hereplus
+  - middleware/mavlink
+  - modules/index
+  - peripherals/camera_t265_vio
+  - peripherals/camera
+  - peripherals/uavcan_escs
+  - power_module/cuav_can_pmu
+  - power_module/pomegranate_systems_pm
+  - robotics/dronekit
+  - ros/index
+  - ros/ros2_comm
+  - ros/ros2_multi_vehicle
+  - ros/ros2_offboard_control
+  - ros/ros2
+  - sensor/avanon_laser_interface
+  - uavcan/*
+  release_notes:
+  - releases/*
+  own_release_notes:
+  - releases/1.18
+  licence: CC-BY-4.0
+  terms: https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/docs/LICENSE
+  stack_words:
+  - px4
+
+autoware-2.0.0:
+  label: Autoware 2.0.0
+  tool: Autoware
+  domain: autonomous driving
+  kind: markdown
+  repo: https://github.com/autowarefoundation/autoware-documentation
+  ref: 2.0.0
+  dir: autoware_docs/docs
+  url: https://docs.autoware.org/2.0.0/{path}
+  skip:
+  - contributing/*
+  - community/*
+  - home/media-kit/*
+  - home/roadmap/*
+  - design/autoware-architecture-v1/interfaces/ad-api/types/*
+  - design/autoware-architecture-v1/interfaces/ad-api/list/*
+  - design/autoware-architecture-v1/interfaces/templates/*
+  own_release_notes: []
+  licence: Apache-2.0
+  terms: https://github.com/autowarefoundation/autoware-documentation/blob/2.0.0/LICENSE
+  stack_words:
+  - autoware
+
+webots-guide:
+  label: Webots R2027a
+  tool: Webots
+  domain: simulation
+  kind: markdown
+  html_urls: true
+  repo: https://github.com/cyberbotics/webots
+  ref: R2027a
+  dir: webots/docs/guide
+  sparse:
+  - docs/guide
+  - docs/reference
+  url: https://cyberbotics.com/doc/guide/{path}?version=R2027a
+  skip:
+  - menu
+  - thanks
+  - privacy-policy
+  - webots-license-agreement
+  - translating-webots-to-your-own-language
+  - citing-webots
+  release_notes:
+  - from-*
+  own_release_notes: []
+  licence: Apache-2.0
+  terms: https://github.com/cyberbotics/webots/blob/R2027a/LICENSE
+  stack_words:
+  - webots
+
+webots-reference:
+  label: Webots R2027a
+  tool: Webots
+  domain: simulation
+  kind: markdown
+  html_urls: true
+  repo: https://github.com/cyberbotics/webots
+  ref: R2027a
+  dir: webots/docs/reference
+  sparse:
+  - docs/guide
+  - docs/reference
+  url: https://cyberbotics.com/doc/reference/{path}?version=R2027a
+  skip:
+  - menu
+  - thanks
+  - changelog*
+  own_release_notes: []
+  licence: Apache-2.0
+  terms: https://github.com/cyberbotics/webots/blob/R2027a/LICENSE
+  stack_words:
+  - webots
+
+drake-1.60.0:
+  label: Drake 1.60.0
+  tool: Drake
+  domain: manipulation
+  kind: markdown
+  html_urls: true
+  repo: https://github.com/RobotLocomotion/drake
+  ref: v1.60.0
+  dir: drake/doc/_pages
+  sparse:
+  - doc/_pages
+  url: https://drake.mit.edu/{path}.html
+  only:
+  - installation
+  - from_binary
+  - from_source
+  - apt
+  - pip
+  - docker
+  - mac
+  - ubuntu
+  - rosetta2
+  - python_bindings
+  - julia_bindings
+  - stable
+  - troubleshooting
+  - getting_help
+  - model_version_control
+  - profiling
+  skip: []
+  own_release_notes: []
+  licence: BSD-3-Clause
+  terms: https://github.com/RobotLocomotion/drake/blob/v1.60.0/LICENSE.TXT
+  stack_words:
+  - drake
+
+# implementingNewStateSpaces is left out, because its address differs from its file name.
+ompl-2.0.3:
+  label: OMPL 2.0.3
+  tool: OMPL
+  domain: motion planning
+  kind: markdown
+  html_urls: true
+  repo: https://github.com/ompl/ompl
+  ref: 2.0.3
+  dir: ompl/doc/markdown
+  sparse:
+  - doc/markdown
+  - demos
+  url: https://ompl.kavrakilab.org/{path}.html
+  skip:
+  - implementingNewStateSpaces
+  - acknowledgements
+  - citations
+  - contrib
+  - developers
+  - gallery
+  - license
+  - mailingLists
+  - styleGuide
+  - support
+  - thirdparty
+  - releaseNotes
+  own_release_notes: []
+  licence: BSD-3-Clause
+  terms: https://github.com/ompl/ompl/blob/2.0.3/LICENSE
+  stack_words:
+  - ompl
+
+ompl-demos:
+  label: OMPL 2.0.3
+  tool: OMPL
+  domain: motion planning
+  kind: example_code
+  repo: https://github.com/ompl/ompl
+  ref: 2.0.3
+  dir: ompl
+  sparse:
+  - doc/markdown
+  - demos
+  include:
+  - demos/*
+  exclude:
+  - demos/deprecated/*
+  licence: BSD-3-Clause
+  terms: https://github.com/ompl/ompl/blob/2.0.3/LICENSE
+  stack_words:
+  - ompl
+
+maniskill-3.0.1:
+  label: ManiSkill 3.0.1
+  tool: ManiSkill
+  domain: robot learning
+  kind: markdown
+  html_urls: true
+  anchors: sphinx
+  repo: https://github.com/mani-skill/ManiSkill
+  ref: v3.0.1
+  dir: maniskill/docs/source
+  sparse:
+  - docs/source/user_guide
+  url: https://maniskill.readthedocs.io/en/latest/{path}.html
+  only:
+  - user_guide/*
+  skip:
+  - user_guide/additional_resources/citation
+  own_release_notes: []
+  licence: Apache-2.0
+  terms: https://github.com/mani-skill/ManiSkill/blob/v3.0.1/LICENSE
+  stack_words:
+  - maniskill
+
+robosuite-1.5.2:
+  label: robosuite 1.5.2
+  tool: robosuite
+  domain: robot learning
+  kind: markdown
+  html_urls: true
+  anchors: sphinx
+  repo: https://github.com/ARISE-Initiative/robosuite
+  ref: v1.5.2
+  dir: robosuite/docs
+  sparse:
+  - docs
+  url: https://robosuite.ai/docs/{path}.html
+  skip:
+  - changelog
+  - acknowledgement
+  - references
+  own_release_notes: []
+  licence: MIT
+  terms: https://github.com/ARISE-Initiative/robosuite/blob/v1.5.2/LICENSE
+  stack_words:
+  - robosuite
+
+robosuite-1.5.2-rst:
+  label: robosuite 1.5.2
+  tool: robosuite
+  domain: robot learning
+  kind: rst
+  repo: https://github.com/ARISE-Initiative/robosuite
+  ref: v1.5.2
+  dir: robosuite/docs
+  sparse:
+  - docs
+  url: https://robosuite.ai/docs/{path}.html
+  only:
+  - modules/*
+  skip: []
+  own_release_notes: []
+  licence: MIT
+  terms: https://github.com/ARISE-Initiative/robosuite/blob/v1.5.2/LICENSE
+  stack_words:
+  - robosuite
+
+open3d-0.20.0:
+  label: Open3D 0.20.0
+  tool: Open3D
+  domain: perception
+  kind: rst
+  repo: https://github.com/isl-org/Open3D
+  ref: v0.20.0
+  dir: open3d/docs
+  sparse:
+  - docs
+  - examples/python
+  url: https://www.open3d.org/docs/latest/{path}.html
+  only:
+  - introduction
+  - compilation
+  - arm
+  - cpp_project
+  - open3d_ml
+  - tutorial/*
+  skip:
+  - tutorial/reference
+  own_release_notes: []
+  licence: MIT
+  terms: https://github.com/isl-org/Open3D/blob/v0.20.0/LICENSE
+  stack_words:
+  - open3d
+
+open3d-examples:
+  label: Open3D 0.20.0
+  tool: Open3D
+  domain: perception
+  kind: example_code
+  repo: https://github.com/isl-org/Open3D
+  ref: v0.20.0
+  dir: open3d
+  sparse:
+  - docs
+  - examples/python
+  include:
+  - examples/python/*
+  exclude:
+  - examples/python/benchmark/*
+  - '*__init__.py'
+  licence: MIT
+  terms: https://github.com/isl-org/Open3D/blob/v0.20.0/LICENSE
+  stack_words:
+  - open3d
+
+# The site changes the file names, so the file on GitHub is cited.
+pythonrobotics:
+  label: PythonRobotics
+  tool: PythonRobotics
+  domain: robotics algorithms
+  kind: rst
+  repo: https://github.com/AtsushiSakai/PythonRobotics
+  ref: master
+  dir: pythonrobotics/docs
+  url: https://github.com/AtsushiSakai/PythonRobotics/blob/master/docs/{path}.rst
+  skip:
+  - index_main
+  - modules/0_getting_started/3_how_to_contribute_main
+  own_release_notes: []
+  licence: MIT
+  terms: https://github.com/AtsushiSakai/PythonRobotics/blob/master/LICENSE
+  stack_words:
+  - pythonrobotics
+
+pythonrobotics-examples:
+  label: PythonRobotics
+  tool: PythonRobotics
+  domain: robotics algorithms
+  kind: example_code
+  repo: https://github.com/AtsushiSakai/PythonRobotics
+  ref: master
+  dir: pythonrobotics
+  include:
+  - AerialNavigation/*
+  - ArmNavigation/*
+  - Bipedal/*
+  - InvertedPendulum/*
+  - Localization/*
+  - Mapping/*
+  - MissionPlanning/*
+  - PathPlanning/*
+  - PathTracking/*
+  - SLAM/*
+  exclude:
+  - '*__init__.py'
+  licence: MIT
+  terms: https://github.com/AtsushiSakai/PythonRobotics/blob/master/LICENSE
+  stack_words:
+  - pythonrobotics
+
+# Many pages of the site are not named like their files, so the file on GitHub is cited.
+gz-sim-harmonic:
+  label: ROS 2 Jazzy
+  tool: Gazebo Harmonic
+  domain: simulation
+  kind: markdown
+  html_urls: true
+  repo: https://github.com/gazebosim/gz-sim
+  ref: gz-sim8_8.16.0
+  dir: gz_sim_harmonic/tutorials
+  sparse:
+  - tutorials
+  - examples
+  url: https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.16.0/tutorials/{path}.md
+  skip: []
+  own_release_notes: []
+  licence: Apache-2.0
+  terms: https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.16.0/LICENSE
+  stack_words:
+  - jazzy
+  - harmonic
+
+gz-sim-harmonic-examples:
+  label: ROS 2 Jazzy
+  tool: Gazebo Harmonic
+  domain: simulation
+  kind: example_code
+  repo: https://github.com/gazebosim/gz-sim
+  ref: gz-sim8_8.16.0
+  dir: gz_sim_harmonic
+  sparse:
+  - tutorials
+  - examples
+  include:
+  - examples/plugin/*
+  - examples/standalone/*
+  - examples/scripts/python_api/*
+  exclude:
+  - '*/test/*'
+  licence: Apache-2.0
+  terms: https://github.com/gazebosim/gz-sim/blob/gz-sim8_8.16.0/LICENSE
+  stack_words:
+  - jazzy
+  - harmonic
+
+pinocchio-examples:
+  label: Pinocchio 4.1.0
+  tool: Pinocchio
+  domain: robot dynamics
+  kind: example_code
+  repo: https://github.com/stack-of-tasks/pinocchio
+  ref: v4.1.0
+  dir: pinocchio
+  sparse:
+  - examples
+  include:
+  - examples/*
+  exclude: []
+  licence: BSD-2-Clause
+  terms: https://github.com/stack-of-tasks/pinocchio/blob/v4.1.0/LICENSE
+  stack_words:
+  - pinocchio
+
+genesis-examples:
+  label: Genesis 1.6.0
+  tool: Genesis
+  domain: simulation
+  kind: example_code
+  repo: https://github.com/Genesis-Embodied-AI/genesis-world
+  ref: v1.6.0
+  dir: genesis
+  sparse:
+  - examples
+  include:
+  - examples/*
+  exclude:
+  - examples/speed_benchmark/*
+  licence: Apache-2.0
+  terms: https://github.com/Genesis-Embodied-AI/genesis-world/blob/v1.6.0/LICENSE
+  stack_words:
+  - genesis
+
+mujoco-playground:
+  label: MuJoCo Playground 1.1.1
+  tool: MuJoCo Playground
+  domain: robot learning
+  kind: example_code
+  repo: https://github.com/google-deepmind/mujoco_playground
+  ref: v1.1.1
+  dir: mujoco_playground
+  sparse:
+  - mujoco_playground
+  include:
+  - mujoco_playground/tasks/*
+  - mujoco_playground/robots/*
+  - mujoco_playground/rl/*
+  - mujoco_playground/_src/rl/*
+  - mujoco_playground/_src/wrapper/*
+  exclude:
+  - '*_test.py'
+  - '*/testdata/*'
+  licence: Apache-2.0
+  terms: https://github.com/google-deepmind/mujoco_playground/blob/v1.1.1/LICENSE
+  stack_words:
+  - mujoco playground
+
+lerobot-examples:
+  label: LeRobot
+  tool: LeRobot
+  domain: robot learning
+  kind: example_code
+  repo: https://github.com/huggingface/lerobot
+  ref: main
+  dir: lerobot
+  include:
+  - examples/*
+  exclude: []
+  licence: Apache-2.0
+  terms: https://github.com/huggingface/lerobot/blob/c2a086e24fa20911bf060ee5cffbc0e1dbfd96ad/LICENSE
+  stack_words:
+  - lerobot
